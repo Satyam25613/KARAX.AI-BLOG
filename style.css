@@ -86,6 +86,7 @@ h1 {
     font-size: 3rem;
     margin-bottom: 1.5rem;
     background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -143,6 +144,9 @@ blockquote {
 }
 
 .image-block img {
+    width: 100%;
+    height: auto;
+    display: block;
     box-shadow: var(--shadow-card);
     transition: box-shadow 0.3s ease;
 }
@@ -173,226 +177,50 @@ li::before {
 }
 
 /* Steps / Actionable Lists */
+/* Steps / Actionable Lists */
 .step-list {
     counter-reset: step-counter;
-    /* 
-  7 AI Integration Hacks - Style Guide 
-  Inspiration: Clean, Modern Blog, Notion-style Light Mode
-*/
+}
 
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+.step-list li {
+    padding-left: 2.5rem;
+}
 
-    :root {
-        /* Color System - Light Theme Default */
-        --bg-page: #ffffff;
-        --bg-card: #f9fafb;
-        --bg-card-hover: #f3f4f6;
+.step-list li::before {
+    content: counter(step-counter);
+}
 
-        --text-primary: #111827;
-        --text-secondary: #4b5563;
-        --text-tertiary: #9ca3af;
+a {
+    color: var(--brand-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
 
-        --brand-primary: #5e6ad2;
-        /* Unchanged Brand Color */
-        --brand-hover: #4f5bba;
+a:hover {
+    text-decoration: underline;
+}
 
-        --border-subtle: #e5e7eb;
-        --border-focus: #d1d5db;
+/* Footer / Supported Integrations */
+.integrations-logos {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    opacity: 0.7;
+    margin-top: 1rem;
+}
 
-        /* Spacing */
-        --spacing-xs: 0.5rem;
-        --spacing-sm: 1rem;
-        --spacing-md: 2rem;
-        --spacing-lg: 4rem;
-        --spacing-xl: 6rem;
-
-        /* Typography */
-        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-    }
-
-    /* Dark Mode Preference */
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --bg-page: #0d0f12;
-            /* Slightly warmer dark background */
-            --bg-card: #15171b;
-            --bg-card-hover: #1c1f24;
-
-            --text-primary: #f9fafb;
-            --text-secondary: #9ca3af;
-            --text-tertiary: #6b7280;
-
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-focus: rgba(255, 255, 255, 0.15);
-
-            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
-        }
-    }
-
-    /* Reset & Base */
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-
-    body {
-        background-color: var(--bg-page);
-        color: var(--text-primary);
-        font-family: var(--font-sans);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        color: var(--text-primary);
-        line-height: 1.25;
-        letter-spacing: -0.025em;
-        font-weight: 700;
-    }
-
+/* Responsive */
+@media (max-width: 640px) {
     h1 {
-        font-size: 3rem;
-        margin-bottom: 1.5rem;
-        background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        font-size: 2.25rem;
     }
 
     h2 {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        margin-top: 3rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid transparent;
+        font-size: 1.75rem;
     }
 
-    p {
-        color: var(--text-secondary);
-        margin-bottom: 1.5rem;
-        font-size: 1.125rem;
-    }
-
-    blockquote {
-        border-left: 3px solid var(--brand-primary);
-        padding-left: 1.5rem;
-        margin: 1.5rem 0;
-        font-style: italic;
-        color: var(--text-primary);
-        background: var(--bg-card);
-        padding: 1.5rem;
-        border-radius: 0 8px 8px 0;
-    }
-
-    /* Blog Container */
     .blog-container {
-        max-width: 768px;
-        margin: 0 auto;
-        padding: var(--spacing-lg) var(--spacing-sm);
+        padding: 2rem 1rem;
     }
-
-    .blog-header {
-        text-align: center;
-        margin-bottom: var(--spacing-lg);
-        border-bottom: 1px solid var(--border-subtle);
-        padding-bottom: var(--spacing-md);
-    }
-
-    .blog-header h1 {
-        -webkit-text-fill-color: var(--text-primary);
-        /* Reset gradient for main header readability if needed */
-    }
-
-    /* Image Blocks */
-    .image-block {
-        margin: 2rem 0;
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform 0.3s ease;
-    }
-
-    .image-block img {
-        box-shadow: var(--shadow-card);
-        transition: box-shadow 0.3s ease;
-    }
-
-    .image-block:hover img {
-        box-shadow: var(--shadow-card-hover);
-    }
-
-    /* List Styling */
-    ul {
-        list-style: none;
-        margin-bottom: 1.5rem;
-    }
-
-    li {
-        margin-bottom: 0.75rem;
-        padding-left: 1.5rem;
-        position: relative;
-        color: var(--text-secondary);
-    }
-
-    li::before {
-        content: "•";
-        color: var(--brand-primary);
-        position: absolute;
-        left: 0;
-        font-weight: bold;
-    }
-
-    /* Steps / Actionable Lists */
-    .step-list {
-        counter-reset: step-counter;
-    }
-
-    .step-list li {
-        padding-left: 2.5rem;
-    }
-
-    .step-list li::before {
-        content: counter(step-counter);
-    }
-
-    a {
-        color: var(--brand-primary);
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    /* Footer / Supported Integrations */
-    .integrations-logos {
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-        flex-wrap: wrap;
-        opacity: 0.7;
-        margin-top: 1rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-        h1 {
-            font-size: 2.25rem;
-        }
-
-        h2 {
-            font-size: 1.75rem;
-        }
-
-        .blog-container {
-            padding: 2rem 1rem;
-        }
-    }
+}
